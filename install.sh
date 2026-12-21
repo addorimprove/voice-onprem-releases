@@ -21,4 +21,7 @@ rm "$release/voice.tar"
 cd "$release"
 sha256sum -c mas-install.sha256
 chmod 700 mas-install
+# Containers need to traverse the bind-mounted configuration directories.
+# The installer explicitly creates the site root as 0700 and .env as 0600.
+umask 022
 ./mas-install /opt/dbee "$tmp/customer.age"
