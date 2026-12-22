@@ -1,5 +1,9 @@
 # Voice pilot: setup and first call
 
+**Already running dBee?** [Test your existing agent](TEST.md) first. You can skip installation and leave the agent unchanged.
+
+## New installations only
+
 **Before you start:** Ask IT to complete the [server checklist](IT.md). Get `activation.tar` and its passphrase from your deployment contact through separate secure channels. Keep both private.
 
 ## 1. Download three files
@@ -33,7 +37,7 @@ Ask IT to [trust the server certificate](IT.md#trust-the-server-certificate). Op
 
 1. **Numbers → Settings:** Add the approved caller ID, then set it as the default outbound number.
 2. **Agents → Talk to agent:** Set up the script and voice, then try the conversation in your browser.
-3. **Campaigns:** Select the agent and caller ID. Add one authorized test number and start the campaign during permitted calling hours.
+3. **Settings → Place a test call:** Select the agent and caller ID. Enter one authorized test number with its country code and click **Place test call** during permitted calling hours.
 4. **Call history:** Check the result and confirm that both sides heard each other.
 
 The pilot supports **one call at a time**. If something fails, see [troubleshooting](IT.md#troubleshooting).
