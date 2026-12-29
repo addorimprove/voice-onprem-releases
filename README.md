@@ -1,8 +1,10 @@
 # Voice pilot: setup and first call
 
+**UAT.3:** [Single-file installation and dashboard SIP setup](UAT3.md). Use these steps only after you receive `mas-install` through secure delivery. The downloads below are for UAT.2.
+
 **Already running dBee?** [Test your existing agent](TEST.md) first. You can skip installation and leave the agent unchanged.
 
-## New installations only
+## UAT.2: new installations only
 
 **Before you start:** Ask IT to complete the [server checklist](IT.md). Get `activation.tar` and its passphrase from your deployment contact through separate secure channels. Keep both private.
 
