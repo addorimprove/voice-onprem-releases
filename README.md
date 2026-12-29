@@ -8,7 +8,7 @@
 
 ## 1. Download three files
 
-Sign in to GitHub with the account that has access to this repository. Open the [private release](https://github.com/addorimprove/voice-onprem-releases/releases/tag/v0.1.0-uat.1). Under **Assets**, download:
+Sign in to GitHub with the account that has access to this repository. Open the [private release](https://github.com/addorimprove/voice-onprem-releases/releases/tag/v0.1.0-uat.2). Under **Assets**, download:
 
 - `install.sh` — setup script
 - `voice-linux-amd64.tar.age` — encrypted software (1.23 GB)
@@ -36,7 +36,7 @@ Ask IT to [trust the server certificate](IT.md#trust-the-server-certificate). Op
 ## 4. Make one test call
 
 1. **Numbers → Settings:** Add the approved caller ID, then set it as the default outbound number.
-2. **Agents → Talk to agent:** Set up the script and voice, then try the conversation in your browser.
+2. **Agents → Talk to agent:** Set up the script and voice, confirm the LLM is `sarvam-105b-conversations`, then try the conversation in your browser.
 3. **Settings → Place a test call:** Select the agent and caller ID. Enter one authorized test number with its country code and click **Place test call** during permitted calling hours.
 4. **Call history:** Check the result and confirm that both sides heard each other.
 

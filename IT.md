@@ -6,7 +6,7 @@ Complete these checks before [installing the voice pilot](README.md).
 - [ ] Docker Engine 24+ and Compose plugin 2.24+. No existing `voice` Compose project or `/opt/dbee` installation.
 - [ ] Admin hostname resolves to the server. The carrier can reach the configured SIP and media address.
 - [ ] The carrier accepts outbound SIP calls, supports PCMU or PCMA and permits the chosen caller ID. Disable SIP ALG.
-- [ ] External processing is approved: Deepgram processes audio; DeepInfra processes prompts and transcripts. Restrict root and Docker access because these users can read service credentials.
+- [ ] External processing is approved: Deepgram processes audio; Sarvam processes prompts and transcripts. Restrict root and Docker access because these users can read service credentials.
 
 On Ubuntu 24.04 with Docker installed, run:
 
@@ -28,7 +28,7 @@ Apply these rules to the host and Docker forwarding before installation.
 | TCP 443 and 80 | Admin workstations |
 | UDP 5060 | Approved SIP signaling peers |
 | UDP 20000–20999 | Approved voice media peers |
-| Outbound | DNS, approved SIP and media peers, HTTPS to `api.deepgram.com` and `api.deepinfra.com` |
+| Outbound | DNS, approved SIP and media peers, HTTPS to `api.deepgram.com` and `api.sarvam.ai` |
 
 ## Trust the server certificate
 
