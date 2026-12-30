@@ -10,7 +10,7 @@
 
 ## 1. Download three files
 
-Sign in to GitHub with the account that has access to this repository. Open the [private release](https://github.com/addorimprove/voice-onprem-releases/releases/tag/v0.1.0-uat.2). Under **Assets**, download:
+Open the [UAT.2 release](https://github.com/addorimprove/voice-onprem-releases/releases/tag/v0.1.0-uat.2). Under **Assets**, download:
 
 - `install.sh` — setup script
 - `voice-linux-amd64.tar.age` — encrypted software (1.23 GB)

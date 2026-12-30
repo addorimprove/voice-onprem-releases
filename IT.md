@@ -3,7 +3,7 @@
 Complete these checks before [installing the voice pilot](README.md).
 
 - [ ] Dedicated Linux x86_64 server, synchronized clock, 4 vCPUs, 8 GB RAM. Reserve 20 GB free for Docker, 5 GB for setup and extra space for recordings.
-- [ ] Docker Engine 24+ and Compose plugin 2.24+. No existing `voice` Compose project or `/opt/dbee` installation.
+- [ ] Docker Engine 24+ and Compose plugin 2.24+. For a [UAT.3 replacement](UAT3.md), leave the original `voice` project running and verify `/opt/dbee` is unused. UAT.2 requires a fresh host.
 - [ ] Admin hostname resolves to the server. The carrier can reach the configured SIP and media address.
 - [ ] The carrier accepts outbound SIP calls, supports PCMU or PCMA and permits the chosen caller ID. Disable SIP ALG.
 - [ ] External processing is approved: Deepgram processes audio; Sarvam processes prompts and transcripts. Restrict root and Docker access because these users can read service credentials.
@@ -17,7 +17,7 @@ sudo docker version
 sudo docker compose version
 ```
 
-For other distributions, check that Bash, GNU coreutils, tar, gzip, age, openssl, awk, sed and ss are installed.
+For UAT.3, check that systemd, curl, Bash, GNU coreutils, gzip, openssl, awk, sed and ss are installed. Only UAT.2 requires age.
 
 ## Firewall
 
@@ -45,13 +45,16 @@ Send `voice-root-ca.crt` securely to authorized admin workstations. Verify the f
 
 | Problem | What to do |
 | --- | --- |
-| GitHub shows 404 | Sign in with the invited account and accept the repository invitation. Ask the deployment contact for access if needed. |
-| Checksum failed | Stop. Download all three files from the same release and check again. |
-| Decryption failed | Confirm that the activation file and passphrase match this release. |
-| Call rejected | Check the carrier's permitted source IP, credentials, number format and caller ID. The field labeled Plivo should contain your assigned SIP host. |
+| GitHub shows 404 | Check the release link with your deployment contact. |
+| Checksum failed | Stop. Download the file again and verify the release and checksum. |
+| Key check failed | Verify outbound HTTPS, quota and model access. Re-enter both keys in Settings. |
+| UAT.2 decryption failed | Confirm that the activation file and passphrase match this release. |
+| Call rejected | Check the carrier's permitted source IP, SIP host, credentials, number format and caller ID. |
 | Audio in one direction | Check the advertised IP, NAT, media ports and SIP ALG. |
 
-Keep the release directory and data volumes. If setup stopped after creating `/opt/dbee/deploy/.env`, fix the reported error, then retry:
+Keep the release directory and data volumes. For UAT.3, follow the [replacement steps](UAT3.md) and contact support if services fail to start.
+
+**UAT.2 only:** If setup stopped after creating `/opt/dbee/deploy/.env`, fix the reported error, then retry:
 
 ```bash
 sudo /opt/dbee/deploy/scripts/install.sh --bundle /opt/dbee/images.tar.gz
