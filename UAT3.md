@@ -8,7 +8,7 @@ Ask IT to confirm:
 
 - Linux x86_64 with systemd, 4 vCPUs, 8 GB RAM, synchronized time, Docker Engine 24+ and Compose 2.24+. Allow 20 GB free for Docker, 5 GB for setup and extra space for recordings. The original `voice` project must be running. `/opt/dbee` must be unused.
 - Schedule downtime, block new calls, finish active calls and pause campaigns. Confirm there are no production sites, shared routes or unrelated files in the old installation. Have approved Deepgram and Sarvam API keys ready.
-- Restrict TCP 80 and 443 to admin workstations. Allow UDP 5060 and UDP 20000–20999 both ways only with approved SIP and media peers. Apply the same restrictions to Docker forwarding. Disable SIP ALG.
+- Restrict TCP 80 and 443 to admin workstations on the private network. Allow UDP 5060 and UDP 20000–20999 both ways only with approved SIP and media peers. Apply the same restrictions to Docker forwarding. Disable SIP ALG.
 - Allow outbound DNS and HTTPS to `api.deepgram.com` and `api.sarvam.ai`. Obtain approval for external processing of audio, prompts and transcripts.
 
 ## 2. Install
