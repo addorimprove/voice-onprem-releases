@@ -28,7 +28,7 @@ Apply these rules to the host and Docker forwarding before installation.
 | TCP 443 and 80 | Admin workstations |
 | UDP 5060 | Approved SIP signaling peers |
 | UDP 20000–20999 | Approved voice media peers |
-| Outbound | DNS, approved SIP and media peers, HTTPS to `api.deepgram.com` and `api.sarvam.ai` |
+| Outbound from server and Docker `voice-egress` | DNS, approved SIP and media peers, HTTPS to `api.deepgram.com` and `api.sarvam.ai` |
 
 ## Trust the server certificate
 
