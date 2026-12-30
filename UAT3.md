@@ -1,36 +1,26 @@
-# Voice pilot UAT.3: installation and first call
+# Voice pilot UAT.3: replacement and first call
 
-**New installations only.** If dBee is already running, leave the installation in place and follow the [test steps](TEST.md).
+**Complete reset of an approved, dedicated `0.1.0-mascallnet` pilot only.** This permanently deletes the previous installation, database, recordings, agents, settings, certificates and metrics. No backup is made. If you need to keep anything, stop here. For a routine test, follow the [test steps](TEST.md).
 
 ## 1. Prepare the server
 
 Ask IT to confirm:
 
-- A fresh Linux x86_64 server with systemd, 4 vCPUs, 8 GB RAM, synchronized time, Docker Engine 24+ and Compose 2.24+. Allow 20 GB free for Docker, 5 GB for setup and extra space for recordings. The server must have no existing `/opt/dbee` directory or `voice` Compose project.
-- The admin hostname resolves to the server. Give your deployment contact the hostname and the server IP reachable from MAS before requesting the installer.
+- Linux x86_64 with systemd, 4 vCPUs, 8 GB RAM, synchronized time, Docker Engine 24+ and Compose 2.24+. Allow 20 GB free for Docker, 5 GB for setup and extra space for recordings. The original `voice` project must be running. `/opt/dbee` must be unused.
+- Schedule downtime, block new calls, finish active calls and pause campaigns. Confirm there are no production sites, shared routes or unrelated files in the old installation. Have approved Deepgram and Sarvam API keys ready.
 - Restrict TCP 80 and 443 to admin workstations. Allow UDP 5060 and UDP 20000–20999 both ways only with approved SIP and media peers. Apply the same restrictions to Docker forwarding. Disable SIP ALG.
 - Allow outbound DNS and HTTPS to `api.deepgram.com` and `api.sarvam.ai`. Obtain approval for external processing of audio, prompts and transcripts.
 
 ## 2. Install
 
-Get `mas-install` directly from your deployment contact through the agreed secure channel. Get the SHA-256 checksum separately. The installer contains service credentials. Keep it private and restrict root and Docker access.
+Use the command supplied for your host by your deployment contact. It downloads [the Linux installer](https://github.com/addorimprove/voice-onprem-releases/releases/download/v0.1.0-uat.3/mas-replace-linux-amd64), verifies the SHA-256 checksum and starts the replacement. No activation file is needed. Keep root and Docker access restricted.
 
-In the folder containing the installer, run:
+1. Check the server name, dashboard IP, old directory and advertised SIP/RTP IP. If any are wrong, cancel. Type `ERASE MAS PILOT` only when authorized to delete the old data. This stops the old services.
+2. Keep the terminal open. When the dashboard starts, ask IT to [trust the new server certificate](IT.md#trust-the-server-certificate). Sign in as `admin` using the initial password your administrator can retrieve from `/opt/dbee/deploy/secrets/admin_password` in a second terminal. Change it immediately.
+3. In **Settings → AI provider keys**, enter both keys and select **Verify and save keys**. This tests Deepgram speech synthesis and Sarvam chat with short samples. Charges may apply. If verification fails, correct the issue and retry here. Saved keys are hidden. Host and Docker administrators can access them.
+4. Once the keys and services pass verification, the installer deletes the old data. Wait for the terminal to confirm completion. If the terminal closed while waiting for keys, run the same command again to resume cleanup.
 
-```bash
-sha256sum mas-install
-```
-
-Compare the entire checksum. **Stop if it differs.** If it matches, run:
-
-```bash
-chmod 700 mas-install
-sudo ./mas-install
-```
-
-Optional checks before installation: `./mas-install --check` verifies the package. `sudo ./mas-install --preflight` also checks the host.
-
-Wait for the services to become healthy. Save the admin URL. Ask IT to [trust the server certificate](IT.md#trust-the-server-certificate). Sign in as `admin` with the initial password held by your administrator in `/opt/dbee/deploy/secrets/admin_password`. Change the password immediately.
+If startup fails after the old services stop, leave the directories and volumes intact and contact support. Recovery is manual. Do not prune Docker.
 
 ## 3. Test in the browser
 
